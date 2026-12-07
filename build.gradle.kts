@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "eu.robm15"
-version = "0.3.3"
+version = "0.3.4-SNAPSHOT"
 description = "Project for 10xDevs training"
 
 java {
