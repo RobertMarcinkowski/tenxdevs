@@ -384,7 +384,7 @@ async function generateTripPlan() {
 
     } catch (error) {
         console.error('Error generating trip plan:', error);
-        warningDiv.innerHTML = 'Failed to generate trip plan: ' + error.message;
+        warningDiv.textContent = error.message || 'Failed to generate trip plan. Please try again.';
         warningDiv.style.display = 'block';
     } finally {
         generatingStatus.style.display = 'none';

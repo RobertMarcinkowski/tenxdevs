@@ -99,7 +99,7 @@ public class TripPlanService {
                 generatedContent = openAiChatModel.call(prompt);
             }
         } catch (Exception e) {
-            throw new RuntimeException("Failed to generate trip plan: " + e.getMessage(), e);
+            throw new RuntimeException("AI provider call failed", e);
         }
 
         // Create and save trip plan
