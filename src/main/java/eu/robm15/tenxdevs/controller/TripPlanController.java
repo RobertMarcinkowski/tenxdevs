@@ -7,6 +7,8 @@ import eu.robm15.tenxdevs.service.NoteService;
 import eu.robm15.tenxdevs.service.SupabaseJwtService;
 import eu.robm15.tenxdevs.service.TripPlanService;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +26,8 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/trip-plans")
 public class TripPlanController {
+
+    private static final Logger log = LoggerFactory.getLogger(TripPlanController.class);
 
     @Autowired
     private TripPlanService tripPlanService;
@@ -151,9 +155,10 @@ public class TripPlanController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 
         } catch (Exception e) {
-            // AI generation errors
+            // AI generation errors: log details, return a generic message (don't leak provider errors to users)
+            log.error("Trip plan generation failed for user {} and note {}", userId, generateRequest.getNoteId(), e);
             response.put("success", false);
-            response.put("message", "Failed to generate trip plan: " + e.getMessage());
+            response.put("message", "Trip plan generation is temporarily unavailable. Please try again later.");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }

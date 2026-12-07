@@ -27,6 +27,7 @@ VibeTravels is a Minimum Viable Product (MVP) application designed to simplify t
 ### Key Features
 
 - **User Account System**: Simple registration and login functionality with secure JWT authentication
+- **Password Reset**: Email-based password recovery via Supabase
 - **Note Management (CRUD)**: Create, read, update, and delete travel notes in free-form text
 - **User Profile & Preferences**: Manage seven categories of travel preferences:
   - Budget
@@ -36,8 +37,9 @@ VibeTravels is a Minimum Viable Product (MVP) application designed to simplify t
   - Transportation type
   - Food preferences
   - Travel season
-- **AI Travel Planner**: Generate personalized trip itineraries based on notes and preferences
+- **AI Travel Planner**: Generate personalized trip itineraries using Spring AI with OpenAI based on notes and preferences
 - **Plan Rating System**: Rate generated plans on a 1-5 scale to provide feedback
+- **AI Usage Limits**: Daily limit (default 10 plans/day) to control costs and prevent abuse
 - **Multi-Environment Support**: Local development (H2), staging (Supabase), and production configurations
 
 ## Tech Stack
@@ -48,6 +50,7 @@ VibeTravels is a Minimum Viable Product (MVP) application designed to simplify t
   - Spring Boot Starter Web (REST APIs)
   - Spring Data JPA (Data persistence)
   - Spring Security (Authentication & authorization)
+  - Spring AI 1.1.0 (OpenAI integration)
   - Thymeleaf (Template engine)
 
 ### Database
@@ -218,6 +221,7 @@ docker run -d -p 8080:8080 \
 
 ✅ **User Account System**
 - User registration and login
+- Email-based password reset functionality
 - Unique accounts with associated data (notes, preferences)
 
 ✅ **Note Management (CRUD)**
@@ -230,10 +234,11 @@ docker run -d -p 8080:8080 \
 - Update preferences at any time
 
 ✅ **AI Travel Plan Generator**
-- Generate trip plans based on notes and user preferences
+- Generate trip plans based on notes and user preferences using Spring AI with OpenAI
 - Simple list format with attractions and activities per day
-- Swappable AI provider via API key
-- Usage limits per user to control costs
+- Swappable AI provider via API key (supports OpenAI-compatible APIs)
+- Daily usage limits per user to control costs (configurable, default 10 plans/day)
+- Minimum 3 out of 7 preferences required for plan generation
 
 ✅ **Plan Rating System**
 - Rate generated plans on a 1-5 scale
@@ -257,7 +262,7 @@ docker run -d -p 8080:8080 \
 
 ## Project Status
 
-**Current Version:** 0.1.2-SNAPSHOT
+**Current Version:** 0.3.3-SNAPSHOT
 
 **Development Stage:** MVP (Minimum Viable Product)
 
