@@ -254,6 +254,8 @@ jobs:
 
             # Run new container
             docker run -d -p $VPS_PORT_NUMBER_PROD:8080 \
+              --restart unless-stopped \
+              --memory 1g --memory-swap 1g \
               -e SPRING_PROFILES_ACTIVE=prod \
               -e SUPABASE_DB_URL_PROD="$SUPABASE_DB_URL_PROD" \
               -e SUPABASE_DB_USERNAME_PROD="$SUPABASE_DB_USERNAME_PROD" \
